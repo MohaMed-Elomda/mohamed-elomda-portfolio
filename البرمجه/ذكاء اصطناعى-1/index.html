@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solite Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>شات بوت بدون API</title>
+<style>
+body {
+    font-family: Arial;
+    background: #111;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+}
+#chat {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+input {
+    width: 80%;
+    padding: 10px;
+    border: none;
+}
+button {
+    width: 20%;
+    padding: 10px;
+    background: #0f0;
+    border: none;
+    cursor: pointer;
+}
+.user { color: #0f0; }
+.bot { color: #0af; }
+</style>
+</head>
+<body>
+
+<div id="chat">
+    <div class="bot">🤖 مرحبا، أنا ذكاء اصطناعي جاهز للدردشة!</div>
+</div>
+
+<div style="display:flex;">
+    <input id="msg" placeholder="اكتب رسالتك">
+    <button onclick="send()">إرسال</button>
+</div>
+
+<script>
+function getBotReply(text) {
+    text = text.toLowerCase();
+    if(text.includes("مرحبا") || text.includes("اهلا")) return "أهلا! كيف حالك؟";
+    if(text.includes("اسمك")) return "أنا شات بوت جاهز للدردشة 🤖";
+    if(text.includes("كيف حالك")) return "أنا بخير، شكرا لسؤالك! وأنت؟";
+    if(text.includes("وداعا") || text.includes("مع السلامة")) return "إلى اللقاء! 👋";
+    if(text.includes("شكرا") || text.includes("متشكر")) return "على الرحب والسعة!";
+    return "أنا أفهمك، ولكن لا أستطيع الرد على هذا الآن 😅";
+}
+
+function send() {
+    let input = document.getElementById("msg");
+    let chat = document.getElementById("chat");
+    let text = input.value;
+    if(!text) return;
+
+    chat.innerHTML += `<div class="user">🧑 ${text}</div>`;
+    input.value = "";
+
+    let reply = getBotReply(text);
+    chat.innerHTML += `<div class="bot">🤖 ${reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
+    <script src="script.js"></script>
+</body>
+</html>
